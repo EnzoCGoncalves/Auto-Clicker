@@ -2,7 +2,7 @@
 
 Um auto clicker simples e em português para Windows. Aperte **F8** e ele clica por você. Aperte **F8** de novo e ele para.
 
-## [⬇ Baixar para Windows](https://github.com/SEU_USUARIO/meu-auto-clicker/releases/latest/download/MeuAutoClicker.exe)
+## [⬇ Baixar para Windows](https://github.com/EnzoCGoncalves/Auto-Clicker/releases/latest/download/MeuAutoClicker.exe)
 
 Grátis, 12 MB, sem instalação: baixe e abra com dois cliques. Para Windows de 64 bits (testado no Windows 11).
 
