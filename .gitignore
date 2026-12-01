@@ -1,0 +1,6 @@
+# Arquivos gerados ao criar o .exe (o .exe vai na release, não no código)
+build/
+dist/
+*.spec
+*.exe
+__pycache__/
