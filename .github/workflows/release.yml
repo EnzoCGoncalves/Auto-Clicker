@@ -1,0 +1,82 @@
+# Gera o MeuAutoClicker.exe, assina com o SignPath (quando configurado)
+# e publica na release do GitHub.
+#
+# Como usar: crie uma tag e envie, por exemplo:
+#   git tag v1.1
+#   git push origin v1.1
+# Também dá para rodar manualmente na aba Actions (só gera o .exe, sem release).
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Gerar o .exe
+        run: >
+          pyinstaller --onefile --windowed --noupx
+          --icon icone.ico
+          --name MeuAutoClicker
+          auto_clicker.pyw
+
+      - name: Guardar o .exe sem assinatura
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeuAutoClicker-sem-assinatura
+          path: dist/MeuAutoClicker.exe
+
+      # Só roda depois que o projeto for aprovado no SignPath e as
+      # configurações abaixo forem cadastradas no GitHub
+      # (Settings > Secrets and variables > Actions).
+      - name: Assinar com o SignPath
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: assinado
+
+      - name: Escolher o arquivo final
+        id: final
+        shell: bash
+        run: |
+          if [ -f assinado/MeuAutoClicker.exe ]; then
+            echo "path=assinado/MeuAutoClicker.exe" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::O .exe NÃO foi assinado (SignPath ainda não configurado)."
+            echo "path=dist/MeuAutoClicker.exe" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Guardar o .exe final
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeuAutoClicker
+          path: ${{ steps.final.outputs.path }}
+
+      - name: Publicar na release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.final.outputs.path }}
