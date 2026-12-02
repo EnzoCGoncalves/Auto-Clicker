@@ -63,3 +63,21 @@ Confira as regras antes. Alguns proíbem auto clickers e podem bloquear a sua co
 
 **Como removo?**
 Apague o arquivo `MeuAutoClicker.exe`. Para apagar também as opções salvas, aperte **Windows + R**, digite `%APPDATA%` e apague a pasta **MeuAutoClicker**.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+O `MeuAutoClicker.exe` é gerado e assinado automaticamente pelo [GitHub Actions](.github/workflows/release.yml), a partir do código deste repositório. Só os arquivos gerados por esse processo são assinados.
+
+**Equipe**
+
+- Autor, revisor e aprovador das versões: [Enzo C. Gonçalves](https://github.com/EnzoCGoncalves)
+
+**Privacidade**
+
+Este programa não envia nenhuma informação para outros computadores ou redes, a não ser que o usuário peça. Ele só salva as suas opções no seu computador.
+
+## Licença
+
+[MIT](LICENSE)
